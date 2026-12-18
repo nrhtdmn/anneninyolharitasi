@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+title: Blog
+aciklama: Çocukla seyahat yazıları, rota rehberleri, bütçe tabloları ve anne günlükleri.
+pagination:
+  data: collections.yazilar
+  size: 9
+  alias: sayfaYazilari
+permalink: "/blog/{% if pagination.pageNumber > 0 %}sayfa/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<section class="kap">
+  <header class="liste-bas">
+    <p class="ust-yazi">Blog</p>
+    <h1>Yoldan notlar</h1>
+    <p>{{ aciklama }}</p>
+    <div class="cipler">
+      <a class="cip" href="/blog/" aria-current="page">Tümü <span>{{ collections.yazilar.length }}</span></a>
+      {% for k in collections.kategoriler %}
+      <a class="cip" href="/kategori/{{ k.slug }}/">{{ k.ad }} <span>{{ k.yazilar.length }}</span></a>
+      {% endfor %}
+    </div>
+  </header>
+
+  {% if sayfaYazilari.length %}
+  <div class="izgara">
+    {% for y in sayfaYazilari %}{% include "partials/kart.njk" %}{% endfor %}
+  </div>
+  {% else %}
+  <p>Henüz yazı yok. İlk yazı çok yakında!</p>
+  {% endif %}
+
+  {% if pagination.pages.length > 1 %}
+  <nav class="sayfalama" aria-label="Sayfalar">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← Yeni yazılar</a>{% endif %}
+    {% for href in pagination.hrefs %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+    {% endfor %}
+    {% if pagination.href.next %}<a href="{{ pagination.href.next }}">Eski yazılar →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

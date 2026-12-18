@@ -1,0 +1,25 @@
+---
+layout: layouts/sayfa.njk
+title: Bize yaz
+ustBaslik: İletişim
+aciklama: Rota önerisi, soru ya da iş birliği… Her mesajı okuyoruz.
+permalink: /iletisim/
+---
+{% if site.eposta %}
+<p>En hızlı yol e-posta:</p>
+<p><a class="btn btn-ana" href="mailto:{{ site.eposta }}">✉️ {{ site.eposta }}</a></p>
+{% else %}
+<div class="not-kutusu">✏️ <strong>Düzenleme notu:</strong> İletişim e-postanı yönetim panelindeki "Site Ayarları → E-posta" alanına yaz; bu kutu kendiliğinden bir e-posta butonuna dönüşür.</div>
+{% endif %}
+
+<p>Ya da sosyal medyadan yaz:</p>
+<ul>
+  <li><strong>Instagram:</strong> <a href="{{ site.instagram }}" target="_blank" rel="noopener">@5bebesi1kendisi</a> (DM)</li>
+  <li><strong>YouTube:</strong> <a href="{{ site.youtube }}" target="_blank" rel="noopener">Annenin Yol Haritası</a> (video yorumları)</li>
+</ul>
+
+<h2>Sık sorulanlar</h2>
+<h3>Bir sonraki rotanız neresi?</h3>
+<p>Güvenlik nedeniyle nerede olduğumuzu gezi bittikten sonra paylaşıyoruz. Ama önerilerini çok seviyoruz, yazmaktan çekinme!</p>
+<h3>Yazılarınızdaki fotoğrafları kullanabilir miyim?</h3>
+<p>Fotoğraflarda çocuklarımız olduğu için izinsiz kullanılmasına onay vermiyoruz. Paylaşmak istersen yazının bağlantısını paylaşman yeterli.</p>

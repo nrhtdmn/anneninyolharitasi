@@ -1,0 +1,73 @@
+---
+# Bu tek dosya birkaç teknik dosya üretir: arama dizini, RSS, site haritası, robots ve uygulama bildirimi.
+pagination:
+  data: dosyalar
+  size: 1
+  alias: dosya
+permalink: "{{ dosya }}"
+eleventyExcludeFromCollections: true
+dosyalar:
+  - /arama.json
+  - /feed.xml
+  - /sitemap.xml
+  - /robots.txt
+  - /manifest.webmanifest
+---
+{%- if dosya == "/arama.json" -%}
+[{% for p in collections.yazilar %}{{ {
+  "baslik": p.data.title,
+  "url": p.url | onekli,
+  "ozet": p.data.ozet or "",
+  "kategori": p.data.kategori or "",
+  "konum": p.data.konum or "",
+  "metin": p.rawInput | striptags | truncate(800)
+} | jsonGuvenli | safe }}{% if not loop.last %},{% endif %}{% endfor %}]
+{%- elif dosya == "/feed.xml" -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
+  <title>{{ site.baslik }}</title>
+  <subtitle>{{ site.aciklama }}</subtitle>
+  <link href="{{ '/feed.xml' | mutlakUrl }}" rel="self"/>
+  <link href="{{ '/' | mutlakUrl }}"/>
+  <id>{{ '/' | mutlakUrl }}</id>
+  <updated>{{ (collections.yazilar[0].date if collections.yazilar.length else page.date) | isoTarih }}</updated>
+  <author><name>{{ site.yazar }}</name></author>
+  {%- for p in collections.yazilar | ilk(30) %}
+  <entry>
+    <title>{{ p.data.title }}</title>
+    <link href="{{ p.url | mutlakUrl }}"/>
+    <id>{{ p.url | mutlakUrl }}</id>
+    <updated>{{ p.date | isoTarih }}</updated>
+    {% if p.data.kategori %}<category term="{{ p.data.kategori }}"/>{% endif %}
+    <summary>{{ p.data.ozet or (p.rawInput | striptags | truncate(240)) }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>
+{%- elif dosya == "/sitemap.xml" -%}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for s in collections.all %}{% if s.url and not s.data.taslak and s.url != "/404.html" %}
+  <url><loc>{{ s.url | mutlakUrl }}</loc><lastmod>{{ s.date | isoTarih }}</lastmod></url>
+{%- endif %}{% endfor %}
+</urlset>
+{%- elif dosya == "/robots.txt" -%}
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | mutlakUrl }}
+{%- elif dosya == "/manifest.webmanifest" -%}
+{{ {
+  "name": site.baslik,
+  "short_name": "Yol Haritası",
+  "description": site.aciklama,
+  "lang": "tr",
+  "start_url": "/" | onekli,
+  "display": "standalone",
+  "background_color": "#FFFAF3",
+  "theme_color": "#0E4D57",
+  "icons": [
+    { "src": "/images/marka/logo-192.png" | onekli, "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/marka/logo-512.png" | onekli, "sizes": "512x512", "type": "image/png" }
+  ]
+} | jsonGuvenli | safe }}
+{%- endif -%}

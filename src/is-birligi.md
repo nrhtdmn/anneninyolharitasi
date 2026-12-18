@@ -16,7 +16,7 @@ permalink: /is-birligi/
 
 | Kanal | Bağlantı |
 |---|---|
-| YouTube | [@annenin.yolharitasi]({{ site.youtube }}) |
+| YouTube | [@anneninyolharitasi]({{ site.youtube }}) |
 | Instagram | [@5bebesi1kendisi]({{ site.instagram }}) |
 | Blog | Bu site |
 

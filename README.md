@@ -30,7 +30,7 @@ Yazıları ve fotoğrafları **kod bilmeden**, bir yönetim panelinden ekleyebil
 
 ### Adım 1: GitHub hesabı
 https://github.com/signup adresinden ücretsiz hesap aç. Kullanıcı adın blog adresinde görünecek:
-`https://KULLANICIADI.github.io/annenin-yol-haritasi/`
+`https://nrhtdmn.github.io/anneninyolharitasi/`
 
 > İpucu: Adresin kısa olsun istersen depo adını `KULLANICIADI.github.io` koy; adres `https://KULLANICIADI.github.io/` olur.
 
@@ -46,7 +46,7 @@ https://github.com/signup adresinden ücretsiz hesap aç. Kullanıcı adın blog
 1. GitHub'da depona git → **Settings → Pages**.
 2. **Source** kısmında **GitHub Actions**'ı seç.
 3. **Actions** sekmesine geç: "Siteyi yayınla" işi 1–2 dakikada yeşil tik olur.
-4. Blogun yayında: `https://KULLANICIADI.github.io/annenin-yol-haritasi/`
+4. Blogun yayında: `https://nrhtdmn.github.io/anneninyolharitasi/`
 
 Bundan sonra her değişiklikte site **kendiliğinden** güncellenir.
 
@@ -56,7 +56,7 @@ Bundan sonra her değişiklikte site **kendiliğinden** güncellenir.
 
 1. https://app.pagescms.org adresine git → **Sign in with GitHub**.
 2. Pages CMS'in deponla çalışmasına izin ver (sadece bu depoyu seçebilirsin).
-3. `annenin-yol-haritasi` deposunu seç. Sol menüde şunlar çıkar:
+3. `anneninyolharitasi` deposunu seç. Sol menüde şunlar çıkar:
    - **Yazılar:** Yeni yazı ekle, düzenle, sil
    - **Site Ayarları:** E-posta, YouTube adresi, ana sayfa fotoğrafı vb.
    - **Sayfa — Hakkımızda / İş Birliği**

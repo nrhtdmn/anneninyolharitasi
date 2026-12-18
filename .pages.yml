@@ -1,0 +1,122 @@
+# Pages CMS yönetim paneli ayarları (https://app.pagescms.org)
+# GitHub hesabınla giriş yapıp bu depoyu seçtiğinde yazı ve fotoğrafları
+# kod yazmadan, form doldurur gibi ekleyebilirsin.
+
+media:
+  input: src/images/yuklemeler
+  output: /images/yuklemeler
+  extensions: [jpg, jpeg, png, webp, gif]
+
+content:
+  - name: yazilar
+    label: Yazılar
+    type: collection
+    path: src/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, kategori, taslak]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Başlık
+        type: string
+        required: true
+      - name: date
+        label: Tarih
+        type: date
+        required: true
+      - name: kategori
+        label: Kategori
+        type: select
+        options:
+          values: [Türkiye, Dünya, İpuçları, Bütçe, Anne Günlüğü]
+      - name: konum
+        label: Konum (ör. Kapadokya, Nevşehir)
+        type: string
+      - name: koordinat
+        label: Harita koordinatı (ör. 38.6431, 34.8289)
+        description: Google Haritalar'da yere sağ tıklayıp ilk satırdaki sayıları kopyala. Boş bırakırsan yazı haritada görünmez.
+        type: string
+      - name: ozet
+        label: Kısa özet (1–2 cümle)
+        type: text
+      - name: kapak
+        label: Kapak fotoğrafı
+        type: image
+      - name: youtube
+        label: YouTube video kimliği
+        description: "Video adresindeki v= sonrası kısım. Örn: youtube.com/watch?v=ABC123xyz → ABC123xyz"
+        type: string
+      - name: galeri
+        label: Fotoğraf galerisi
+        type: object
+        list: true
+        fields:
+          - name: resim
+            label: Fotoğraf
+            type: image
+          - name: aciklama
+            label: Açıklama
+            type: string
+      - name: taslak
+        label: Taslak (işaretliyse sitede görünmez)
+        type: boolean
+        default: false
+      - name: body
+        label: Yazı
+        type: rich-text
+
+  - name: ayarlar
+    label: Site Ayarları
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: baslik, label: Site adı, type: string }
+      - { name: slogan, label: Slogan, type: string }
+      - { name: aciklama, label: Site açıklaması (Google'da görünür), type: text }
+      - { name: yazar, label: Yazar adı, type: string }
+      - { name: instagram, label: Instagram adresi, type: string }
+      - { name: youtube, label: YouTube kanal adresi, type: string }
+      - name: oneCikanYoutubeVideo
+        label: Ana sayfada gösterilecek YouTube video kimliği
+        type: string
+      - { name: eposta, label: İletişim e-postası, type: string }
+      - { name: anaSayfaGorseli, label: Ana sayfa büyük fotoğrafı, type: image }
+      - name: giscus
+        label: Yorumlar (giscus) — isteğe bağlı
+        type: object
+        fields:
+          - { name: repo, label: "Depo (kullanici/depo)", type: string }
+          - { name: repoId, label: Repo ID, type: string }
+          - { name: kategori, label: Kategori, type: string }
+          - { name: kategoriId, label: Kategori ID, type: string }
+
+  - name: hakkimizda
+    label: Sayfa — Hakkımızda
+    type: file
+    path: src/hakkimizda.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: layouts/sayfa.njk }
+      - { name: permalink, type: string, hidden: true, default: /hakkimizda/ }
+      - { name: title, label: Başlık, type: string }
+      - { name: ustBaslik, label: Üst başlık, type: string }
+      - { name: aciklama, label: Açıklama, type: text }
+      - { name: kapak, label: Kapak fotoğrafı, type: image }
+      - { name: body, label: İçerik, type: rich-text }
+
+  - name: isbirligi
+    label: Sayfa — İş Birliği
+    type: file
+    path: src/is-birligi.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: layouts/sayfa.njk }
+      - { name: permalink, type: string, hidden: true, default: /is-birligi/ }
+      - { name: title, label: Başlık, type: string }
+      - { name: ustBaslik, label: Üst başlık, type: string }
+      - { name: aciklama, label: Açıklama, type: text }
+      - { name: body, label: İçerik, type: rich-text }

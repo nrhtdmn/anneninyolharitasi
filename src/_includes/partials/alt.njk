@@ -1,0 +1,24 @@
+<footer class="alt">
+  <div class="kap alt-ic">
+    <div class="alt-marka">
+      <img src="/images/marka/logo-192.png" alt="" width="56" height="56" eleventy:ignore>
+      <div>
+        <strong>{{ site.baslik }}</strong>
+        <p>{{ site.slogan }}</p>
+      </div>
+    </div>
+    <nav class="alt-menu" aria-label="Alt menü">
+      <a href="/blog/">Tüm Yazılar</a>
+      <a href="/rotalar/">Rotalar</a>
+      <a href="/hakkimizda/">Hakkımızda</a>
+      <a href="/is-birligi/">İş Birliği</a>
+      <a href="/iletisim/">İletişim</a>
+      <a href="/gizlilik/">Gizlilik</a>
+    </nav>
+    {% include "partials/sosyal.njk" %}
+  </div>
+  <div class="kap alt-not">
+    <span>© {{ yil }} {{ site.baslik }}. Tüm fotoğraf ve yazıların hakları saklıdır.</span>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>

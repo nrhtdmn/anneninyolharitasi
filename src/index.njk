@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+---
+{%- set yazilar = collections.yazilar %}
+<section class="kahraman">
+  <div class="kap kahraman-ic">
+    <div>
+      <p class="ust-yazi">Türkiye'den dünyaya bir aile gezi günlüğü</p>
+      <h1>5 çocuk, 1 anne,<br><span class="vurgu">tüm dünya.</span></h1>
+      <p class="giris">Kalabalık bir aileyle seyahat edilmez diyenlere inat yola çıktık. Burada gerçek rotaları, gerçek bütçeleri, çocukla seyahat ipuçlarını ve yolda biriktirdiğimiz anıları paylaşıyorum.</p>
+      <div class="kahraman-butonlar">
+        <a class="btn btn-ana" href="/blog/">Yazıları keşfet →</a>
+        <a class="btn btn-ikincil" href="{{ site.youtube }}" target="_blank" rel="noopener">▶ YouTube'da izle</a>
+      </div>
+      <div class="sayilar">
+        <div><strong>5</strong><span>çocuk</span></div>
+        <div><strong>{{ yazilar | konumSayisi }}</strong><span>gezilen yer</span></div>
+        <div><strong>{{ yazilar.length }}</strong><span>yazı</span></div>
+      </div>
+    </div>
+    <div class="kahraman-gorsel">
+      <div class="cerceve">
+        <img src="{{ site.anaSayfaGorseli }}" alt="Yolculuktan bir kare" loading="eager" fetchpriority="high" sizes="(max-width: 860px) 90vw, 560px">
+      </div>
+      <div class="rozet">
+        <img src="/images/marka/logo-192.png" alt="" eleventy:ignore>
+        <div>Yeni rota yolda!<small>Her hafta yeni yazı ve video</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if yazilar.length %}
+<section class="bolum">
+  <div class="kap">
+    <div class="bolum-bas">
+      <h2>Son yazı</h2>
+      <a href="/blog/">Tüm yazılar →</a>
+    </div>
+    {%- set y = yazilar[0] %}{%- set buyuk = true %}
+    {% include "partials/kart.njk" %}
+    {%- set buyuk = false %}
+    {% if yazilar.length > 1 %}
+    <div class="izgara" style="margin-top:1.6rem">
+      {% for y in yazilar | atla(1) | ilk(6) %}{% include "partials/kart.njk" %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="bolum bolum-renkli">
+  <div class="kap">
+    <div class="bolum-bas"><h2>Ne okumak istersin?</h2></div>
+    <div class="cipler">
+      {% for k in collections.kategoriler %}
+      <a class="cip" href="/kategori/{{ k.slug }}/">{{ k.ad }} <span>{{ k.yazilar.length }}</span></a>
+      {% endfor %}
+      <a class="cip" href="/rotalar/">🗺️ Rotalar haritası</a>
+      <a class="cip" href="/arama/">🔎 Ara</a>
+    </div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kap">
+    {% if site.oneCikanYoutubeVideo %}
+    <div class="bolum-bas"><h2>Son videomuz</h2><a href="{{ site.youtube }}" target="_blank" rel="noopener">Kanala git →</a></div>
+    <div class="yt" data-yt="{{ site.oneCikanYoutubeVideo }}">
+      <button type="button" aria-label="Videoyu oynat">
+        <img src="https://i.ytimg.com/vi/{{ site.oneCikanYoutubeVideo }}/maxresdefault.jpg" alt="" loading="lazy" eleventy:ignore>
+        <span class="yt-oynat" aria-hidden="true"></span>
+      </button>
+    </div>
+    {% endif %}
+    <div class="bant" {% if site.oneCikanYoutubeVideo %}style="margin-top:3rem"{% endif %}>
+      <div>
+        <h2>Yolculuğu canlı takip et</h2>
+        <p>Her hafta YouTube'da yeni bir rota videosu, Instagram'da ise günlük hikâyeler. Bir sonraki durağı birlikte seçelim!</p>
+      </div>
+      <div class="butonlar">
+        <a class="btn btn-ana" href="{{ site.youtube }}" target="_blank" rel="noopener">▶ Abone ol</a>
+        <a class="btn btn-acik" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
